@@ -592,9 +592,25 @@
     } else if (state.mode === 'speed') {
       state.speedPassageIdx += 1;
       setMode('speed');
+    } else if (state.mode === 'custom') {
+      loadRandomParagraph();
     } else {
       startSession(state.text);
     }
+  }
+
+  function loadRandomParagraph() {
+    const list = DATA.SAMPLE_PARAGRAPHS || [DATA.SAMPLE_CUSTOM_TEXT];
+    if (list.length <= 1) {
+      state.customText = list[0];
+    } else {
+      const current = cleanText(el.customTextarea.value || state.customText);
+      const others = list.filter((p) => p !== current);
+      state.customText = others[Math.floor(Math.random() * others.length)];
+    }
+    el.customTextarea.value = state.customText;
+    el.customTextarea.blur();
+    startSession(state.customText);
   }
 
   // ---------- Weak Keys & Heatmap ----------
@@ -764,10 +780,7 @@
     });
 
     el.sampleCustomBtn.addEventListener('click', () => {
-      el.customTextarea.value = DATA.SAMPLE_CUSTOM_TEXT;
-      state.customText = DATA.SAMPLE_CUSTOM_TEXT;
-      el.customTextarea.blur();
-      startSession(DATA.SAMPLE_CUSTOM_TEXT);
+      loadRandomParagraph();
     });
 
     el.retryBtn.addEventListener('click', () => {
