@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyFlow — Touch Typing Muscle Memory Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Back to Lessons">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="2.5" y="2.5" width="23" height="23" rx="6" stroke="url(#brandGrad)" stroke-width="2" />
+            <rect x="6" y="5.5" width="16" height="14" rx="3.5" stroke="url(#brandGrad)" stroke-width="1.5" opacity="0.85" />
+            <path d="M10.5 16.5H17.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="26" y2="26">
+                <stop stop-color="#818cf8" />
+                <stop offset="1" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">KeyFlow</span>
+      </div>
+
+      <nav class="nav-pills" role="tablist" aria-label="Practice Modes">
+        <button class="nav-tab active" data-mode="lessons" role="tab" aria-selected="true">Lessons</button>
+        <button class="nav-tab" data-mode="weak" role="tab" aria-selected="false">Weak Keys</button>
+        <button class="nav-tab" data-mode="speed" role="tab" aria-selected="false">Speed Test</button>
+        <button class="nav-tab" data-mode="custom" role="tab" aria-selected="false">Custom Text</button>
+        <button class="nav-tab" data-mode="heatmap" role="tab" aria-selected="false">Heatmap</button>
+      </nav>
+
+      <div class="topbar-controls">
+        <button class="icon-btn" id="themeToggle" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="soundToggle" title="Toggle Key Sound" aria-label="Toggle Key Sound">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <label class="nopeek-toggle" title="Hide key labels on the virtual keyboard to train pure muscle memory">
+          <input type="checkbox" id="noPeekToggle" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">No-Peek</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Status / Progress Ribbon -->
+    <section class="ribbon" id="statusRibbon">
+      <div class="ribbon-left">
+        <button class="lesson-pill" id="lessonPickerBtn" title="Choose a lesson">
+          <span id="ribbonTitle">Lesson 1: Home Row (F &amp; J Anchors)</span>
+          <svg class="chevron-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 8 10 12 14 8"></polyline>
+          </svg>
+        </button>
+
+        <div class="speed-options hidden" id="speedOptions">
+          <button class="chip-btn active" data-duration="30">30s</button>
+          <button class="chip-btn" data-duration="60">60s</button>
+          <button class="chip-btn" data-duration="120">2m</button>
+        </div>
+      </div>
+
+      <div class="ribbon-progress" id="progressContainer">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+        <span class="progress-text" id="progressText">0%</span>
+      </div>
+
+      <div class="ribbon-metrics">
+        <div class="metric-chip" id="timerChip" style="display: none;">
+          <strong id="metricTimer">30</strong><span>SEC</span>
+        </div>
+        <div class="metric-chip">
+          <strong id="metricWpm">0</strong><span>WPM</span>
+        </div>
+        <div class="metric-chip">
+          <strong id="metricAcc">100%</strong><span>ACC</span>
+        </div>
+        <div class="metric-chip">
+          <strong id="metricStreak">0</strong><span>Streak</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN PRACTICE VIEW (Lessons / Weak Keys / Speed Test / Custom) -->
+    <main class="stage" id="practiceView">
+      <!-- Custom Text Panel (shown only in custom mode) -->
+      <div class="custom-panel hidden" id="customPanel">
+        <textarea id="customTextarea" rows="3" placeholder="Paste any text, notes, email, or code snippet you want to practice typing..."></textarea>
+        <div class="custom-actions">
+          <button class="btn btn-primary" id="startCustomBtn">Practice This Text</button>
+          <button class="btn btn-ghost" id="sampleCustomBtn">Load Sample Paragraph</button>
+        </div>
+      </div>
+
+      <!-- Finger Guide Badge -->
+      <div class="typing-area">
+        <div class="finger-badge" id="fingerBadge">
+          <span class="finger-dot" id="fingerDot"></span>
+          <span id="fingerLabel">Use Left Index Finger</span>
+        </div>
+
+        <!-- Typing Prompt -->
+        <div class="prompt-viewport" id="promptViewport" tabindex="0" aria-label="Typing area">
+          <div class="prompt-line" id="promptLine"></div>
+        </div>
+
+        <div class="stage-hints">
+          <span><kbd>Esc</kbd> restart</span>
+          <span><kbd>Tab</kbd> next drill</span>
+          <label class="strict-toggle" title="Require pressing the correct key before advancing">
+            <input type="checkbox" id="strictToggle" checked />
+            <span>Stop on mistake</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- On-Screen Keyboard + Hands Overlay -->
+      <div class="keyboard-stage">
+        <div class="keyboard-frame" id="keyboardFrame">
+          <div class="keyboard" id="virtualKeyboard" aria-label="Virtual laptop keyboard"></div>
+        </div>
+
+        <!-- Minimal Translucent Geometric Hands -->
+        <div class="hands-overlay" aria-hidden="true">
+          <svg class="hands-svg" id="handsSvg" viewBox="0 0 640 165" fill="none">
+            <!-- LEFT HAND -->
+            <g class="hand-group" transform="translate(88, 6)">
+              <!-- Palm silhouette -->
+              <path class="hand-palm" d="M22 108 C18 82, 26 68, 42 66 L124 66 C140 68, 146 80, 146 106 L146 158 L22 158 Z" />
+              <!-- Left Pinky -->
+              <path class="finger-shape" data-finger="lp" d="M18 108 L12 60 C10 47, 16 40, 24 41 C31 42, 35 49, 36 62 L40 94 Z" />
+              <!-- Left Ring -->
+              <path class="finger-shape" data-finger="lr" d="M41 88 L41 34 C41 21, 48 14, 57 14 C65 14, 71 21, 71 34 L71 84 Z" />
+              <!-- Left Middle -->
+              <path class="finger-shape" data-finger="lm" d="M74 84 L77 20 C78 7, 85 1, 94 2 C102 2, 108 9, 108 22 L106 84 Z" />
+              <!-- Left Index -->
+              <path class="finger-shape" data-finger="li" d="M110 86 L120 30 C122 17, 130 12, 139 14 C147 16, 152 24, 150 36 L138 98 Z" />
+              <!-- Left Thumb -->
+              <path class="finger-shape" data-finger="lt" d="M142 110 C158 102, 174 96, 186 102 C194 106, 195 116, 186 124 L150 144 Z" />
+            </g>
+
+            <!-- RIGHT HAND -->
+            <g class="hand-group" transform="translate(340, 6)">
+              <!-- Palm silhouette -->
+              <path class="hand-palm" d="M64 106 C64 80, 70 68, 86 66 L168 66 C184 68, 192 82, 188 108 L188 158 L64 158 Z" />
+              <!-- Right Thumb -->
+              <path class="finger-shape" data-finger="rt" d="M68 110 C52 102, 36 96, 24 102 C16 106, 15 116, 24 124 L60 144 Z" />
+              <!-- Right Index -->
+              <path class="finger-shape" data-finger="ri" d="M100 86 L90 30 C88 17, 80 12, 71 14 C63 16, 58 24, 60 36 L72 98 Z" />
+              <!-- Right Middle -->
+              <path class="finger-shape" data-finger="rm" d="M136 84 L133 20 C132 7, 125 1, 116 2 C108 2, 102 9, 102 22 L104 84 Z" />
+              <!-- Right Ring -->
+              <path class="finger-shape" data-finger="rr" d="M169 88 L169 34 C169 21, 162 14, 153 14 C145 14, 139 21, 139 34 L139 84 Z" />
+              <!-- Right Pinky -->
+              <path class="finger-shape" data-finger="rp" d="M192 108 L198 60 C200 47, 194 40, 186 41 C179 42, 175 49, 174 62 L170 94 Z" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <!-- HEATMAP VIEW -->
+    <section class="heatmap-view hidden" id="heatmapView">
+      <div class="heatmap-header">
+        <div>
+          <h2>Keyboard Mastery Heatmap</h2>
+          <p class="muted">Live accuracy &amp; muscle-memory tracking across every key you've practiced.</p>
+        </div>
+        <div class="heatmap-actions">
+          <button class="btn btn-primary" id="trainWeakFromHeatmapBtn">Practice Weak Keys</button>
+          <button class="btn btn-ghost" id="resetStatsBtn">Reset Stats</button>
+        </div>
+      </div>
+
+      <div class="heatmap-stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Best WPM</span>
+          <strong class="stat-value" id="hmBestWpm">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Keystrokes</span>
+          <strong class="stat-value" id="hmTotalKeys">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Lessons Mastered</span>
+          <strong class="stat-value" id="hmLessonsDone">0 / 10</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Overall Accuracy</span>
+          <strong class="stat-value" id="hmOverallAcc">—</strong>
+        </div>
+      </div>
+
+      <div class="keyboard-frame heatmap-board">
+        <div class="keyboard" id="heatmapKeyboard"></div>
+      </div>
+
+      <div class="heatmap-legend">
+        <span class="legend-item"><i class="swatch none"></i> Not practiced yet</span>
+        <span class="legend-item"><i class="swatch weak"></i> Needs practice (&lt; 88%)</span>
+        <span class="legend-item"><i class="swatch learning"></i> Improving (88–95%)</span>
+        <span class="legend-item"><i class="swatch mastered"></i> Mastered (&gt; 95%)</span>
+      </div>
+
+      <div class="weak-keys-list" id="weakKeysSummary"></div>
+    </section>
+  </div>
+
+  <!-- Lesson Selector Modal -->
+  <div class="modal-backdrop hidden" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="lessonModalTitle">Progressive Lessons</h2>
+          <p class="muted">Build muscle memory step by step from the home row outward.</p>
+        </div>
+        <button class="icon-btn" id="closeLessonModal" aria-label="Close lesson menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </div>
+  </div>
+
+  <!-- Session Complete Modal -->
+  <div class="modal-backdrop hidden" id="completeModal" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+    <div class="modal-card complete-card">
+      <div class="complete-badge" id="completeBadge">Lesson Complete</div>
+      <h2 id="completeTitle">Great rhythm!</h2>
+      <p class="muted" id="completeSubtitle">Your hands are learning fast. Keep your eyes on the screen.</p>
+
+      <div class="complete-stats">
+        <div class="stat-card">
+          <span class="stat-label">Speed</span>
+          <strong class="stat-value"><span id="resWpm">0</span> <small>WPM</small></strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Accuracy</span>
+          <strong class="stat-value" id="resAcc">100%</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Best Streak</span>
+          <strong class="stat-value" id="resStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="res-weak-wrap hidden" id="resWeakWrap">
+        <span class="stat-label">Focus keys from this run</span>
+        <div class="res-weak-keys" id="resWeakKeys"></div>
+      </div>
+
+      <div class="complete-actions">
+        <button class="btn btn-ghost" id="retryBtn">Retry</button>
+        <button class="btn btn-secondary hidden" id="practiceWeakAfterBtn">Drill Weak Keys</button>
+        <button class="btn btn-primary" id="nextBtn">Next Lesson →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
