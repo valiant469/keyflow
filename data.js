@@ -255,8 +255,18 @@ window.KEYFLOW_DATA = (() => {
     'Good posture helps your accuracy more than most people realize. Sit comfortably with the laptop centered in front of you, relax your shoulders, and breathe normally. When you miss a key, smile, reset on the home row, and keep moving forward.',
   ];
 
-  const SAMPLE_CUSTOM_TEXT =
-    'I am training my fingers to remember every key on my laptop keyboard. No peeking down—only smooth, accurate rhythm from the home row.';
+  const SAMPLE_PARAGRAPHS = [
+    'I am training my fingers to remember every key on my laptop keyboard. No peeking down, only smooth and accurate rhythm from the home row.',
+    'Clear mornings make deep work feel effortless. A quiet desk, a steady pace, and relaxed hands turn small daily habits into real skill over time.',
+    'Every great writer starts with messy drafts and simple sentences. When your fingers keep up with your thoughts, editing becomes a joy instead of a chore.',
+    'Before you press Enter, take a breath and check the rhythm of your hands. Accuracy builds speed naturally, while rushing only trains the wrong movements.',
+    'The coffee shop on Fifth Street opens at 7:30 AM sharp. By 8:00, laptops hum quietly near the window as people plan projects, reply to emails, and sketch ideas.',
+    'Good keyboard habits protect your wrists during long study or coding sessions. Keep your elbows comfortable, hover your palms lightly, and let each finger do its job.',
+    'Technology changes quickly, yet clear communication never goes out of style. Whether writing notes, messages, or documentation, fluent typing saves hours every week.',
+    'Small checkpoints keep big goals achievable. Track your weak keys, practice them calmly for five minutes, and watch your confidence grow day after day.',
+  ];
+
+  const SAMPLE_CUSTOM_TEXT = SAMPLE_PARAGRAPHS[0];
 
   function generateWeakKeyDrill(weakKeys) {
     if (!weakKeys || weakKeys.length === 0) {
@@ -288,6 +298,7 @@ window.KEYFLOW_DATA = (() => {
     LESSONS,
     SPEED_PASSAGES,
     SAMPLE_CUSTOM_TEXT,
+    SAMPLE_PARAGRAPHS,
     getKeyInfo,
     generateWeakKeyDrill,
   };
